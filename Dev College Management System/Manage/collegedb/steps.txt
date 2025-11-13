@@ -1,0 +1,9 @@
+python manage.py startapp collegedb -> Create new django model
+define the classes in admin.py
+define the model classes in model.py
+add the app in the settings.py
+python manage.py makemigrations
+python manage.py migrate
+
+Relational Types:
+1 : 1
