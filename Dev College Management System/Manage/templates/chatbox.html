@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Chatbox</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+        }
+
+        .chat-container {
+            width: 450px;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px #ccc;
+        }
+
+        .messages {
+            height: 350px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            padding: 10px;
+            border-radius: 10px;
+            background: #fafafa;
+            margin-bottom: 10px;
+        }
+
+        .user-msg {
+            text-align: right;
+            margin: 8px;
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        .bot-msg {
+            text-align: left;
+            margin: 8px;
+            color: green;
+        }
+
+        input {
+            width: 75%;
+            padding: 10px;
+            border: 1px solid #aaa;
+            border-radius: 8px;
+        }
+
+        button {
+            width: 20%;
+            padding: 10px;
+            background: dodgerblue;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #005ecb;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="chat-container">
+        <h2 style="text-align:center;">AI Chatbox</h2>
+
+        <div class="messages" id="messages"></div>
+
+        <input type="text" id="query" placeholder="Type a message..." />
+        <button onclick="sendMessage()">Send</button>
+    </div>
+
+    <script>
+        function sendMessage() {
+            let query = document.getElementById("query").value;
+            if (!query) return;
+
+            // show user message
+            document.getElementById("messages").innerHTML +=
+                `<div class="user-msg">You: ${query}</div>`;
+
+            fetch(`/chatbox?query=` + encodeURIComponent(query))
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById("messages").innerHTML +=
+                        `<div class="bot-msg">Bot: ${data.output}</div>`;
+
+                    // scroll down
+                    document.getElementById("messages").scrollTop =
+                        document.getElementById("messages").scrollHeight;
+                });
+
+            document.getElementById("query").value = "";
+        }
+    </script>
+
+</body>
+
+</html>

@@ -8,6 +8,42 @@ from eventdb.models import Hosts
 from eventdb.models import EventHost
 from eventdb.models import Registration
 
+
+api_key = "AIzaSyCuYo0JRPHhr_lT7aVWyppYhK61YSG7UUs"
+
+def chatbox(request):
+    query = request.GET.get("query")
+
+    # If no query, just load the HTML page
+    if request.method == "GET" and query is None:
+        return render(request, "chatbox.html")
+
+    url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent"
+
+    payload = {
+        "contents": [
+            {
+                "parts": [
+                    {"text": query}
+                ]
+            }
+        ]
+    }
+
+    params = {"key": api_key}
+
+    response = request.post(url, params=params, json=payload)
+    data = response.json()
+
+    try:
+        text_output = data["candidates"][0]["content"]["parts"][0]["text"]
+    except:
+        text_output = "Sorry, I could not process that."
+
+    return JsonResponse({
+        "output": text_output
+    })
+
 def fetch_events(request):
     #this return all the events
     result = list(Events.objects.values())  

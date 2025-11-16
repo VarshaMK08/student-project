@@ -35,7 +35,9 @@ urlpatterns = [
     path('delete/events',views.delete_event),
     path('add/host/',views.add_host),
     path('update/add/host/',views.update_add_host),
-    path('update/host/',views.update_host)
+    path('update/host/',views.update_host),
+    path('chatbox/', views.chatbox, name='chatbox'),
+
 
 
 ]
